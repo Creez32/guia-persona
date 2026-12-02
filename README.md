@@ -12,6 +12,8 @@ Está pensada para varios juegos: Persona 4 Golden y Persona 5 Royal se suman m�
 - **Combate, Elizabeth (peticiones) y extras.**
 - **Progreso**: se guarda en el navegador (`localStorage`), sin cuentas ni servidor.
 
+**Abrir online:** https://creez32.github.io/guia-persona/
+
 ## Empezar
 
 Necesitás [Node.js](https://nodejs.org) 20 o más nuevo.
