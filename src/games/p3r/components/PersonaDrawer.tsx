@@ -15,6 +15,9 @@ import { useProgress } from "../state/progress";
 import { ELEMENTS, ElementIcon } from "./ElementIcon";
 import { AFF_LABEL, DANGER, affOf } from "./sections";
 import { TarotCard } from "./TarotCard";
+import { PersonaArt } from "./PersonaArt";
+import { InheritChips, SkillList } from "./SkillList";
+import { useTeam } from "../state/team";
 
 const swap: Variants = {
   enter: (d: number) => ({ opacity: 0, x: d * 50 }),
@@ -71,6 +74,8 @@ function PersonaBody({ p, onClose }: { p: Persona; onClose: () => void }) {
   const { es, slRank, progress, update } = useProgress();
   const navigate = useNavigate();
   const registered = !!progress.compendium?.[p.name];
+  const { has, add, remove, full } = useTeam();
+  const inTeam = has(p.name);
   const toggleReg = () => update(pr => { pr.compendium ??= {}; if (registered) delete pr.compendium[p.name]; else pr.compendium[p.name] = true; });
   const sl = slByArcana(p.arc);
   const rank = sl ? slRank(sl.id) : 0;
@@ -82,6 +87,7 @@ function PersonaBody({ p, onClose }: { p: Persona; onClose: () => void }) {
 
   return (
     <div className="dr-body">
+      <PersonaArt name={p.name} className="pd-art" />
       <div className="pd-head">
         {sl && <div className="pd-card"><TarotCard id={sl.id} numeral={sl.num} name={arc(p.arc, es)} night={sl.night} /></div>}
         <div>
@@ -93,6 +99,12 @@ function PersonaBody({ p, onClose }: { p: Persona; onClose: () => void }) {
             {isMax && <span className="pd-max">★ Rango máximo</span>}
             <motion.button className={`pd-reg ${registered ? "on" : ""}`} onClick={toggleReg} whileTap={{ scale: 0.9 }}>
               {registered ? "✓ En tu compendio" : "+ Marcar registrada"}
+            </motion.button>
+            {/* El sesgo va en `style` (skewX de Motion) y no en el CSS: así convive con whileTap sin pisarse. */}
+            <motion.button className={`pd-team ${inTeam ? "on" : ""}`} style={{ skewX: -10 }} whileTap={{ scale: 0.9 }}
+              onClick={() => (inTeam ? remove(p.name) : add(p.name))} disabled={!inTeam && full}
+              title={!inTeam && full ? "Tu equipo ya tiene 12 Personas" : undefined}>
+              {inTeam ? "✓ En mi equipo" : "+ A mi equipo"}
             </motion.button>
           </div>
         </div>
@@ -125,6 +137,9 @@ function PersonaBody({ p, onClose }: { p: Persona; onClose: () => void }) {
           </div>
         )}
       </div>
+
+      <SkillList persona={p.name} />
+      <InheritChips persona={p.name} />
 
       {sl && (
         <>

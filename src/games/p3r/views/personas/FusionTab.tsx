@@ -12,16 +12,24 @@ import { slByArcana } from "../../lib/socialLinks";
 import { arc } from "../../lib/text";
 import { useProgress } from "../../state/progress";
 import { TarotCard } from "../../components/TarotCard";
+import { PersonaArt, PersonaThumb } from "../../components/PersonaArt";
+import { InheritFromParents } from "../../components/SkillList";
 
-export function PersonaPicker({ value, onChange, label, id }: { value: string; onChange: (v: string) => void; label: string; id: string }) {
+/** true si el cambio vino de elegir una opción del <datalist> (o de pegar), no de tipear letra por letra. */
+export const pickedFromList = (e: { nativeEvent: Event }) => {
+  const t = (e.nativeEvent as InputEvent).inputType;
+  return t === undefined || t === "insertReplacementText" || t === "insertFromPaste";
+};
+
+export function PersonaPicker({ value, onChange, label, id }: { value: string; onChange: (v: string, picked: boolean) => void; label: string; id: string }) {
   const valid = personaByName.has(value);
   return (
     <label className={`pp ${value && !valid ? "invalid" : ""}`}>
       <span className="dp-k">{label}</span>
       {/* <datalist>: autocompletado nativo del navegador, sin librerías */}
-      <input className="search" list={`${id}-list`} value={value} placeholder="Escribí un nombre…" onChange={e => onChange(e.target.value)} />
+      <input className="search" list={`${id}-list`} value={value} placeholder="Escribí un nombre…" onChange={e => onChange(e.target.value, pickedFromList(e))} />
       <datalist id={`${id}-list`}>{PERSONAS.map(p => <option key={p.name} value={p.name}>{p.arc} · Nv {p.lvl}</option>)}</datalist>
-      {value && <button type="button" className="pp-x" onClick={() => onChange("")} aria-label="Borrar">✕</button>}
+      {value && <button type="button" className="pp-x" onClick={() => onChange("", false)} aria-label="Borrar">✕</button>}
     </label>
   );
 }
@@ -58,11 +66,11 @@ export function FusionTab({ onOpen }: { onOpen: (list: Persona[], i: number) => 
             <motion.div key={`${A.name}|${B.name}|${dlc}|${replay}`} className="fu-scene" initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.15 } }}>
               <motion.div className="fu-card left" initial={{ x: -220, opacity: 0, rotate: -12 }}
                 animate={{ x: [-220, -90, -90, 0], opacity: [0, 1, 1, 0], rotate: [-12, -4, -4, 0] }} transition={{ duration: 1.2, times: [0, 0.35, 0.6, 0.78], ease: EASE }}>
-                <ArcCard name={A.arc} /><b>{A.name}</b>
+                <ArcCard name={A.arc} /><b><PersonaThumb name={A.name} />{A.name}</b>
               </motion.div>
               <motion.div className="fu-card right" initial={{ x: 220, opacity: 0, rotate: 12 }}
                 animate={{ x: [220, 90, 90, 0], opacity: [0, 1, 1, 0], rotate: [12, 4, 4, 0] }} transition={{ duration: 1.2, times: [0, 0.35, 0.6, 0.78], ease: EASE }}>
-                <ArcCard name={B.arc} /><b>{B.name}</b>
+                <ArcCard name={B.arc} /><b><PersonaThumb name={B.name} />{B.name}</b>
               </motion.div>
               {/* destello en el momento en que las cartas se tocan */}
               <motion.span className="fu-flash" initial={{ scale: 0, opacity: 0 }} animate={{ scale: [0, 0, 2.2], opacity: [0, 1, 0] }} transition={{ duration: 1.25, times: [0, 0.72, 1] }} />
@@ -70,7 +78,7 @@ export function FusionTab({ onOpen }: { onOpen: (list: Persona[], i: number) => 
               <motion.button className={`fu-result ${res?.result ? "" : "none"}`} initial={{ rotateY: 180, opacity: 0, scale: 0.8 }}
                 animate={{ rotateY: 0, opacity: 1, scale: 1 }} transition={{ delay: 0.85, duration: 0.6, ease: EASE }}
                 onClick={() => res?.result && onOpen([res.result], 0)} disabled={!res?.result}>
-                {res?.result ? <><ArcCard name={res.result.arc} /><b>{res.result.name}</b><small>{arc(res.result.arc, es)} · Nivel {res.result.lvl}{res.result.dlc ? " · DLC" : ""}</small>
+                {res?.result ? <><PersonaArt name={res.result.name} className="fu-art" /><ArcCard name={res.result.arc} /><b>{res.result.name}</b><small>{arc(res.result.arc, es)} · Nivel {res.result.lvl}{res.result.dlc ? " · DLC" : ""}</small>
                   {progress.compendium?.[res.result.name] && <em className="fu-have">✓ Ya la tenés registrada</em>}</>
                   : <><span className="fu-q">?</span><small>Sin resultado</small></>}
               </motion.button>
@@ -90,6 +98,7 @@ export function FusionTab({ onOpen }: { onOpen: (list: Persona[], i: number) => 
               : null}
           </p>
           {res.reason && <p className="fu-warn">⚠ {res.reason}</p>}
+          {res.result && <InheritFromParents a={A.name} b={B.name} result={res.result.name} />}
           <button className="sort-reset" onClick={() => setReplay(r => r + 1)}>↻ Repetir animación</button>
         </motion.div>
       )}

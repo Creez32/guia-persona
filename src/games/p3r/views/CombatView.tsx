@@ -15,10 +15,12 @@ import { EnemyDrawer, type Enemy } from "../components/EnemyDrawer";
 import { bossMoon } from "../lib/bosses";
 import { LootTab, shadowEnemy } from "./combat/LootTab";
 import { PartyTab } from "./combat/PartyTab";
+import { TeamTab } from "./combat/TeamTab";
+import { useTeam } from "../state/team";
 import { NextBoss } from "./combat/NextBoss";
 import { TartarusBackdrop } from "../components/TartarusBackdrop";
 
-const TABS = ["sombras", "guardianes", "monad", "historia", "desaparecidos", "botin", "equipo"] as const;
+const TABS = ["sombras", "guardianes", "monad", "historia", "desaparecidos", "botin", "equipo", "mi-equipo"] as const;
 type Tab = (typeof TABS)[number];
 type Mode = "weak" | "danger";
 type EnemyTabKey = "sombras" | "guardianes" | "monad" | "historia";
@@ -49,6 +51,7 @@ export function CombatView() {
   const [mode, setMode] = useState<Mode>("weak");
   const [block, setBlock] = useState<string>("todos");
   const here = routeFloor(progress.current);
+  const { team } = useTeam();
   // Ficha de enemigo: la lista que se puede recorrer con ← → y la posición actual.
   const [drawer, setDrawer] = useState<{ list: Enemy[]; index: number } | null>(null);
   const openDrawer = (list: Enemy[], index: number) => setDrawer({ list, index });
@@ -66,17 +69,18 @@ export function CombatView() {
       <SubTabs base="combate" current={tab} tabs={[
         ["sombras", "Sombras", excel.shadows.length], ["guardianes", "Guardianes", excel.guardians.length],
         ["monad", "Puertas Monad", excel.monad.length], ["historia", "Jefes de historia", excel.storyBosses.length],
-        ["desaparecidos", "Desaparecidos", excel.lost.length], ["botin", "Botín y yenes"], ["equipo", "Equipo sugerido"],
+        ["desaparecidos", "Desaparecidos", excel.lost.length], ["botin", "Botín y yenes"], ["equipo", "Equipo sugerido"], ["mi-equipo", "Mi equipo", team.length],
       ]} />
 
       {isEnemyTab(tab) && <ElementFilter selected={selected} setSelected={setSelected} mode={mode} setMode={setMode} modes={COMBAT_MODES} />}
       {tab !== "historia" && <BlockChips block={block} setBlock={setBlock} here={here?.block.name} only={tab === "monad" ? ["Yabbashah", "Tziah", "Harabah", "Adamah"] : undefined} />}
-      {tab !== "equipo" && <SearchBox value={query} onChange={setQuery} placeholder={tab === "sombras" || tab === "botin" ? "Buscar por nombre, objeto o gema…" : "Buscar por nombre…"} />}
+      {tab !== "equipo" && tab !== "mi-equipo" && <SearchBox value={query} onChange={setQuery} placeholder={tab === "sombras" || tab === "botin" ? "Buscar por nombre, objeto o gema…" : "Buscar por nombre…"} />}
 
       <TabPanel tabKey={tab}>
         {tab === "desaparecidos" ? <Lost q={q} block={block} />
           : tab === "botin" ? <LootTab q={q} block={block} onOpen={openDrawer} />
           : tab === "equipo" ? <PartyTab block={block} fallbackBlock={here?.block.name} onOpen={openDrawer} />
+          : tab === "mi-equipo" ? <TeamTab here={block !== "todos" ? block : here?.block.name} isHere={block === "todos" || block === here?.block.name} onOpen={openDrawer} />
           : <EnemyTab tab={tab} q={q} selected={selected} mode={mode} block={block} setBlock={setBlock} here={here?.block.name} onOpen={openDrawer} />}
       </TabPanel>
 

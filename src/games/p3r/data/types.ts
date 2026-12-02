@@ -163,3 +163,22 @@ export interface SecretBoss {
   items: string; plan: string[]; note: string;
 }
 export interface Guides { dlcFusion: DlcFusionStep[]; secretBoss: SecretBoss; aigis?: { title: string; tips: string[] }[] }
+
+// ---------- Habilidades (generado por tools/import-skills.py) ----------
+/** el: elemento del repo (sla, str, pie, fir, ice, ele, win, lig, dar, alm, ail, rec, sup, pas, spe). es/en: efecto. */
+export interface SkillInfo { el: string; target: string; cost: string; card: boolean; es: string | null; en: string | null; unique: boolean }
+/** nivel 0 = inicial (se respeta el orden), -1 = fusión especial */
+export type PersonaSkill = [name: string, level: number];
+export interface SkillData {
+  skills: Record<string, SkillInfo>;
+  personas: Record<string, PersonaSkill[]>;
+  /** Persona -> tipo de herencia ("iceA") */
+  inherits: Record<string, string>;
+  /** tipo -> máscara de 12 caracteres, "1" = puede heredar esa categoría (en el orden de inheritElems) */
+  inheritTypes: Record<string, string>;
+  inheritElems: string[];
+}
+
+// ---------- Ataques de enemigos (generado por tools/import-enemies.py) ----------
+/** els: elementos con los que ataca, en códigos del repo (sla, str, pie, fir, ice, ele, win, lig, dar, alm). */
+export interface EnemyAttacks { els: string[]; skills: string[] }

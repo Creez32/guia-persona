@@ -5,6 +5,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { EASE, slideIn } from "../../../shared/motion/presets";
 import { useProgress } from "../state/progress";
 import { ELEMENTS, ElementIcon } from "./ElementIcon";
+import { affOf, type Aff } from "../lib/aff";
+export { affOf, DANGER, type Aff } from "../lib/aff";
 
 /** Título de sección con entrada inclinada. */
 export function ViewTitle({ title, children }: { title: ReactNode; children?: ReactNode }) {
@@ -67,8 +69,6 @@ export function SearchBox({ value, onChange, placeholder }: { value: string; onC
 }
 
 // ---------- Afinidades ----------
-export type Aff = "weak" | "res" | "null" | "drain" | "repel";
-const AFF_RAW: Record<string, Aff> = { Weak: "weak", Resist: "res", Null: "null", Drain: "drain", Repel: "repel" };
 /** Etiqueta corta (cabe en la celda) y nombre completo (tooltip). */
 export const AFF_LABEL: Record<Aff, { short: string; es: string; en: string }> = {
   weak: { short: "DÉB", es: "Débil", en: "Weak" },
@@ -78,13 +78,7 @@ export const AFF_LABEL: Record<Aff, { short: string; es: string; en: string }> =
   repel: { short: "REF", es: "Refleja", en: "Repel" },
 };
 /** Las que te "castigan" si atacás con ese elemento. */
-export const DANGER: Aff[] = ["null", "drain", "repel"];
 
-/** Lee una celda de la hoja: toma el primer valor reconocible (trae notas como "(Aigis EP)", "***" o "*Weak*"). */
-export function affOf(v: string | undefined): Aff | null {
-  const raw = (String(v ?? "").replace(/\*/g, "").match(/Weak|Resist|Null|Drain|Repel/) ?? [""])[0];
-  return AFF_RAW[raw] ?? null;
-}
 
 /** Encabezados con el ícono de cada elemento. `onSort` los vuelve clickeables. */
 export function AffHead({ selected, onSort, sortKey }: { selected?: Set<number>; onSort?: (i: number) => void; sortKey?: string } = {}) {

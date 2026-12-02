@@ -18,6 +18,8 @@ export interface Progress {
   compendium?: Record<string, true>;
   /** Miembros del equipo que tenés disponibles (para el equipo sugerido). Sin definir = todos. */
   party?: string[];
+  /** Mi equipo de Personas (stock del protagonista) con las habilidades que eligió el jugador. Ver lib/team.ts. */
+  team?: { name: string; skills: string[] }[];
   /** Desaparecidos de Tartarus ya rescatados (por nombre). */
   lost?: Record<string, true>;
   /** Social Links con los que tenés una relación (romance). */

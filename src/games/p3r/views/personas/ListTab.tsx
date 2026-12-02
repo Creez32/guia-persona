@@ -8,6 +8,7 @@ import { useProgress } from "../../state/progress";
 import { ELEMENTS } from "../../components/ElementIcon";
 import { ElementFilter, type FilterMode } from "../../components/ElementFilter";
 import { TarotCard } from "../../components/TarotCard";
+import { PersonaThumb } from "../../components/PersonaArt";
 import { AffCell, AffHead, Check, DANGER, affOf } from "../../components/sections";
 
 type Mode = "resist" | "weak";
@@ -123,7 +124,7 @@ export function ListTab({ q, onOpen }: { q: string; onOpen: (list: Persona[], i:
                 <tr key={p.id + p.name} className={`clickable ${reg[p.name] ? "registered" : ""}`} tabIndex={0} onClick={open} onKeyDown={e => { if (e.key === "Enter") open(); }}>
                   {/* stopPropagation: marcar la casilla no abre la ficha */}
                   <td className="td-reg" onClick={e => e.stopPropagation()}><Check checked={!!reg[p.name]} onChange={v => toggleReg(p.name, v)} /></td>
-                  <td className="nm">{p.name}{p.dlc && <> <span className="dlc">DLC</span></>}</td>
+                  <td className="nm"><span className="nm-in"><PersonaThumb name={p.name} />{p.name}{p.dlc && <span className="dlc">DLC</span>}</span></td>
                   <td className="p-arc">{arc(p.arc, es)}</td>
                   <td><b className="p-lvl">{p.lvl}</b></td>
                   {p.aff.map((a, i) => {

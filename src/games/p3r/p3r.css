@@ -1749,3 +1749,121 @@ tr.registered td.nm { color: var(--b-green); }
 .cb-float svg { display: block; width: 100%; height: auto; }
 @keyframes cbFloat { from { transform: translateY(-14px) rotate(var(--rot)); } to { transform: translateY(14px) rotate(calc(var(--rot) + 8deg)); } }
 @media (prefers-reduced-motion: reduce) { .cb-float { animation: none; } }
+
+/* ---------- Imágenes de Personas (components/PersonaArt.tsx) ---------- */
+.nm-in { display: inline-flex; align-items: center; gap: 8px; }
+.p-thumb { width: 34px; height: 34px; object-fit: contain; flex: none; filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, .5)); transition: transform .2s; }
+.p-thumb.empty { display: inline-block; }
+tr.clickable:hover .p-thumb { transform: scale(1.35) rotate(-4deg); }
+.p-art { display: flex; justify-content: center; pointer-events: none; }
+.p-art img { display: block; max-width: 100%; object-fit: contain; filter: drop-shadow(6px 6px 0 rgba(0, 0, 0, .45)); }
+/* Ficha: la Persona grande arriba, con un halo detrás */
+.pd-art { position: relative; margin: -4px 0 6px; height: 240px; }
+.pd-art::before { content: ""; position: absolute; inset: 15% 18%; border-radius: 50%; background: radial-gradient(closest-side, rgba(90, 160, 255, .35), transparent); }
+.pd-art img { position: relative; height: 100%; }
+/* Calculadora: la Persona resultante "sale" de su carta, pegada a la derecha */
+.fu-result .fu-art { position: absolute; bottom: 44px; left: 62%; width: 190px; height: 210px; z-index: 1; justify-content: flex-start; }
+.fu-result .fu-art img { height: 100%; }
+.fu-card b { display: inline-flex; align-items: center; gap: 4px; }
+.fu-card .p-thumb { width: 26px; height: 26px; }
+
+/* ---------- Habilidades (components/SkillList.tsx) ---------- */
+.sk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.sk-row { display: grid; grid-template-columns: 26px 1fr auto; gap: 9px; align-items: start; padding: 7px 10px; background: rgba(5, 15, 51, .55);
+  border-left: 3px solid var(--el); }
+.sk-row.unique { background: linear-gradient(90deg, rgba(255, 154, 209, .16), rgba(5, 15, 51, .55) 60%); box-shadow: inset 0 0 0 1px rgba(255, 154, 209, .35); }
+.sk-ic { display: flex; justify-content: center; padding-top: 1px; color: var(--el); }
+.sk-glyph { color: var(--el); font-weight: 900; line-height: 1; }
+.sk-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sk-name { font-size: 13.5px; }
+.sk-eff { margin: 2px 0 0; font-size: 12px; line-height: 1.35; color: #b8c9ff; white-space: pre-line; }
+.sk-side { display: grid; justify-items: end; gap: 2px; white-space: nowrap; }
+.sk-lvl { font-size: 11px; font-weight: 900; font-style: italic; color: var(--gold); }
+.sk-side small { font-size: 10.5px; color: #9fb3e8; }
+.sk-tag { font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 2px; letter-spacing: .04em; text-transform: uppercase; }
+.sk-tag.uniq { background: #ff9ad1; color: var(--a-ink); }
+.sk-tag.card { background: rgba(127, 216, 255, .18); color: #7fd8ff; border: 1px solid rgba(127, 216, 255, .5); }
+.sk-note { margin: 6px 0 0; font-size: 11.5px; }
+.inh-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.inh-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; font-size: 11.5px; font-weight: 800;
+  background: color-mix(in srgb, var(--el) 16%, transparent); border: 1px solid color-mix(in srgb, var(--el) 55%, transparent); }
+.inh-chip .el-icon, .inh-chip .sk-glyph { color: var(--el); }
+/* Ojo: NO usar opacity acá. Las fichas de la calculadora entran con un variant de Motion que anima
+   opacity hasta 1 y pisaría este valor (la regla de oro). filter y color no los toca Motion. */
+.inh-chip.no { color: rgba(220, 228, 255, .5); filter: grayscale(.75); background: rgba(255, 80, 110, .1); border-color: rgba(255, 120, 150, .5); }
+.inh-chip.no .inh-name { text-decoration: line-through; text-decoration-color: rgba(255, 120, 150, .9); }
+.inh-parents { margin-top: 12px; }
+.inh-parents h4 { margin: 0 0 8px; font-weight: 900; font-style: italic; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--a-cyan); }
+
+/* ---------- Mi equipo (state/team.ts, views/combat/TeamTab.tsx) ---------- */
+/* Sin transform en CSS: el sesgo lo pone Motion (style skewX) para no pisar el whileTap. */
+.pd-team { padding: 3px 10px; border: 1px solid var(--a-cyan); background: transparent; color: var(--a-cyan); font-weight: 800; font-size: 11.5px; cursor: pointer; }
+.pd-team.on { background: var(--a-cyan); color: var(--a-ink); }
+.pd-team:disabled { opacity: .45; cursor: not-allowed; }
+.team { display: grid; gap: 14px; }
+.team-editor { padding: 14px; background: rgba(5, 15, 51, .55); border-left: 4px solid var(--a-cyan); }
+.team-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.team-head h3 { margin: 0; font-weight: 900; font-style: italic; font-size: 20px; text-transform: uppercase; }
+.team-head h3 small { font-size: 13px; color: var(--a-cyan); margin-left: 6px; }
+.team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.team-card { display: grid; gap: 7px; padding: 10px; background: rgba(5, 15, 51, .75); border: 1px solid rgba(63, 208, 255, .25); }
+.team-card header { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: center; }
+.team-card header b { display: block; font-size: 14px; }
+.team-card header small { color: #9fb3e8; font-size: 11px; }
+.team-x { border: 0; background: none; color: #ff9ab4; cursor: pointer; font-size: 14px; }
+.team-skills { display: flex; flex-wrap: wrap; gap: 4px; }
+.team-skill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 7px; font-size: 11.5px; font-weight: 800;
+  background: color-mix(in srgb, var(--el) 16%, transparent); border: 1px solid color-mix(in srgb, var(--el) 50%, transparent); }
+.team-skill .el-icon, .team-skill .sk-glyph { color: var(--el); }
+.team-skill button { border: 0; background: none; color: #9fb3e8; cursor: pointer; font-size: 10px; padding: 0 2px; }
+.team-skill button:hover { color: #ff9ab4; }
+.team-skill-in { width: 100%; font-size: 12px; padding: 5px 8px; }
+.team-warn { margin: 0; font-size: 11px; color: #ffcf7a; }
+.team-target { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.team-target .dp-k { margin: 0; }
+.team-target button:disabled { opacity: .4; cursor: not-allowed; }
+.team-empty { padding: 18px; text-align: center; background: rgba(5, 15, 51, .5); color: #b8c9ff; }
+.team-note { margin: 0; }
+.team-enemy-pick { max-width: 360px; margin-bottom: 10px; }
+.team-enemy { margin-bottom: 12px; padding: 12px 14px; background: rgba(5, 15, 51, .6); border-left: 4px solid var(--gold); }
+.te-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; width: 100%; padding: 0 0 8px; border: 0; background: none; color: var(--white); text-align: left; cursor: pointer; }
+.te-head > b { font-size: 18px; font-weight: 900; font-style: italic; }
+.te-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.te-tags .dp-k { margin: 0 2px 0 8px; }
+.te-tags small { color: #9fb3e8; }
+.te-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; font-size: 11.5px; font-weight: 800; color: var(--white);
+  background: color-mix(in srgb, var(--el) 18%, transparent); border: 1px solid color-mix(in srgb, var(--el) 55%, transparent); }
+.te-chip .el-icon { color: var(--el); }
+.te-alm { font-size: 11.5px; font-weight: 800; color: #e9e9ff; }
+.te-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+.te-box { padding: 10px 12px; background: rgba(5, 15, 51, .7); border-top: 3px solid rgba(255, 255, 255, .15); }
+.te-box.covered { border-top-color: var(--b-green); }
+.te-box.uncovered, .te-box.exposed { border-top-color: #ff6b8b; }
+.te-box h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-weight: 900; font-style: italic; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--a-cyan); }
+.te-box h4 small { color: #9fb3e8; letter-spacing: 0; }
+.te-badge { padding: 2px 8px; font-size: 11px; letter-spacing: .04em; font-style: normal; }
+.te-badge.ok { background: var(--b-green); color: var(--b-black); }
+.te-badge.bad { background: #ff6b8b; color: var(--a-ink); }
+.te-badge.info { background: rgba(255, 255, 255, .15); color: var(--white); }
+.te-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 12.5px; }
+.te-line.warn { color: #ffcf7a; }
+.te-who { font-weight: 800; }
+.te-who small { color: #9fb3e8; font-weight: 400; }
+.te-none { color: #ff9ab4; }
+.te-def { border-collapse: collapse; font-size: 11.5px; }
+.te-def th, .te-def td { padding: 3px 6px; text-align: center; }
+.te-def thead .p-thumb { width: 26px; height: 26px; }
+.te-def tbody th { text-align: left; white-space: nowrap; font-weight: 800; }
+.te-def tr.exposed th { color: #ff9ab4; }
+.te-def td.weak { background: rgba(255, 216, 77, .25); color: var(--gold); font-weight: 900; }
+.te-def td.res, .te-def td.null, .te-def td.drain, .te-def td.repel { background: rgba(157, 255, 182, .14); color: var(--b-green); font-weight: 900; }
+.te-def td.none { color: #6f80b5; }
+.tb-title { margin: 0 0 6px; font-weight: 800; font-size: 15px; }
+.tb-title b { color: var(--gold); }
+.team-block .mini-bar { margin-bottom: 10px; }
+.tb-list { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.tb-list .pchip { color: var(--white); background: rgba(63, 208, 255, .12); border: 1px solid rgba(63, 208, 255, .45); font-family: inherit; font-weight: 800; cursor: pointer; }
+.tb-list .pchip:hover { background: rgba(63, 208, 255, .28); }
+.te-changing { color: #ffcf7a; font-size: 11px; }
+.team-enemy-row { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 10px; }
+.team-enemy-row .team-enemy-pick { margin-bottom: 0; }
