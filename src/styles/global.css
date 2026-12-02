@@ -1,0 +1,7 @@
+/* Base común a todos los juegos. Cada juego trae su propio CSS (ej. games/p3r/p3r.css). */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+/* background-color (no background): solo un color base; cada juego pone su degradado y no lo pisamos */
+body { min-height: 100vh; background-color: #050f33; color: #fff; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button { font-family: inherit; }

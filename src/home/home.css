@@ -1,0 +1,32 @@
+.home {
+  position: relative; min-height: 100vh; overflow: hidden; padding: 8vh 6vw;
+  background: linear-gradient(160deg, #050f33 0%, #0a1a4a 50%, #0b2768 100%);
+}
+.home-bg { position: absolute; pointer-events: none; }
+.home-bg.stripes { inset: -10%; background: repeating-linear-gradient(-72deg, transparent 0 46px, rgba(63, 208, 255, .05) 46px 48px); }
+/* Las franjas inclinadas se dibujan con clip-path (no con skew), porque Motion escribe
+   el transform de estos elementos para el parallax y pisaría un skewX del CSS. */
+.home-bg.slash-a { top: -10%; bottom: -10%; right: 4%; width: 34vw; background: #3fd0ff; opacity: .9; clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%); }
+.home-bg.slash-b { top: -10%; bottom: -10%; right: 36%; width: 12vw; background: #fff; clip-path: polygon(88% 0, 100% 0, 12% 100%, 0 100%); }
+
+.home-head { position: relative; z-index: 2; margin-bottom: 6vh; }
+.home-head h1 { margin: 0; font-size: clamp(48px, 9vw, 130px); font-weight: 900; font-style: italic; line-height: .85; text-shadow: 8px 8px 0 #050f33; }
+.home-head h1 span { color: #3fd0ff; }
+.home-head p { margin: 14px 0 0; font-weight: 900; font-style: italic; letter-spacing: .3em; text-transform: uppercase; color: #b8c9ff; }
+
+.home-games { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 300px)); gap: 28px; }
+.gc-tilt { height: 100%; }
+.game-card {
+  position: relative; display: block; height: 380px; overflow: hidden; text-decoration: none;
+  background: linear-gradient(160deg, #0d2f7a, #050f33); border: 3px solid var(--acc);
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 88% 100%, 0 100%);
+}
+.game-card.soon { filter: grayscale(.7) brightness(.7); cursor: not-allowed; }
+.gc-band { position: absolute; top: -20%; bottom: -20%; left: 52%; width: 34%; background: var(--acc); transform: skewX(-18deg); transition: transform .4s cubic-bezier(.7, 0, .2, 1); }
+.game-card:hover .gc-band { transform: skewX(-18deg) translateX(-30%); }
+.gc-cover { position: absolute; right: -10px; bottom: 0; height: 88%; object-fit: contain; filter: drop-shadow(10px 10px 0 rgba(0, 0, 0, .4)) grayscale(1); transition: filter .4s, transform .4s cubic-bezier(.7, 0, .2, 1); transform: translateZ(40px); }
+.game-card:hover .gc-cover { filter: drop-shadow(10px 10px 0 rgba(0, 0, 0, .4)); transform: translateZ(40px) scale(1.04); }
+.gc-text { position: absolute; left: 18px; bottom: 22px; z-index: 2; display: flex; flex-direction: column; transform: translateZ(60px); }
+.gc-text b { font-size: 34px; font-weight: 900; font-style: italic; line-height: .9; text-shadow: 4px 4px 0 rgba(0, 0, 0, .5); }
+.gc-text span { font-size: 18px; font-weight: 900; font-style: italic; letter-spacing: .2em; text-transform: uppercase; color: var(--acc); }
+.gc-text em { margin-top: 12px; align-self: flex-start; padding: 4px 12px; font-size: 12px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; background: var(--acc); color: var(--ink); transform: skewX(-12deg); }
